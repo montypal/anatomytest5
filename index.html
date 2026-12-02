@@ -1,0 +1,1242 @@
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Science Olympiad Trivia: Baked Potatoes vs. French Fries</title>
+  <!-- Load Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-amber-50/70 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-amber-200">
+
+  <!-- Persistent Header & Two-Team Scoreboard -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-amber-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+      <!-- Top Row: Title & Restart -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-100 text-xl shadow-sm">🔬</span>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              Science Olympiad Trivia
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 font-medium">
+              Disease Detectives &amp; Anatomy &amp; Physiology
+            </p>
+          </div>
+        </div>
+        <button
+          id="restartBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold text-amber-900 bg-amber-100 hover:bg-amber-200 active:scale-[0.98] transition-all border border-amber-300/70 shadow-sm"
+        >
+          <span>🔀</span>
+          <span>Restart &amp; Reshuffle</span>
+        </button>
+      </div>
+
+      <!-- Scoreboard Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Team 0: Baked Potatoes -->
+        <div
+          id="teamCard0"
+          role="button"
+          tabindex="0"
+          aria-label="Select Baked Potatoes as active team"
+          class="relative flex items-center justify-between p-3 sm:p-3.5 rounded-2xl border-2 cursor-pointer transition-all duration-200 select-none bg-white border-slate-200 hover:border-amber-300"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-100 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-inner">
+              🥔
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="font-extrabold text-base sm:text-lg text-slate-900 truncate">Baked Potatoes</h2>
+                <span
+                  id="turnBadge0"
+                  class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500 text-white shadow-sm"
+                >
+                  Active Turn
+                </span>
+              </div>
+              <p class="text-xs text-slate-500">Click card to set turn</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0 ml-2">
+            <button
+              type="button"
+              data-team="0"
+              data-delta="-1"
+              class="score-adjust-btn w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-lg flex items-center justify-center transition"
+              aria-label="Decrease Baked Potatoes score"
+            >−</button>
+            <span id="score0" class="w-10 text-center text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">0</span>
+            <button
+              type="button"
+              data-team="0"
+              data-delta="1"
+              class="score-adjust-btn w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-lg flex items-center justify-center transition"
+              aria-label="Increase Baked Potatoes score"
+            >+</button>
+          </div>
+        </div>
+
+        <!-- Team 1: French Fries -->
+        <div
+          id="teamCard1"
+          role="button"
+          tabindex="0"
+          aria-label="Select French Fries as active team"
+          class="relative flex items-center justify-between p-3 sm:p-3.5 rounded-2xl border-2 cursor-pointer transition-all duration-200 select-none bg-white border-slate-200 hover:border-orange-300"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-orange-100 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-inner">
+              🍟
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="font-extrabold text-base sm:text-lg text-slate-900 truncate">French Fries</h2>
+                <span
+                  id="turnBadge1"
+                  class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-orange-500 text-white shadow-sm"
+                >
+                  Active Turn
+                </span>
+              </div>
+              <p class="text-xs text-slate-500">Click card to set turn</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0 ml-2">
+            <button
+              type="button"
+              data-team="1"
+              data-delta="-1"
+              class="score-adjust-btn w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-lg flex items-center justify-center transition"
+              aria-label="Decrease French Fries score"
+            >−</button>
+            <span id="score1" class="w-10 text-center text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">0</span>
+            <button
+              type="button"
+              data-team="1"
+              data-delta="1"
+              class="score-adjust-btn w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-lg flex items-center justify-center transition"
+              aria-label="Increase French Fries score"
+            >+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col justify-center">
+
+    <!-- Quiz View -->
+    <section id="quizSection" class="bg-white rounded-3xl shadow-lg border border-amber-200/70 p-5 sm:p-8 transition-all">
+      <!-- Progress & Metadata Row -->
+      <div class="mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="categoryBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-bold tracking-wide bg-indigo-100 text-indigo-800">
+              Disease Detectives
+            </span>
+            <span id="multiBadge" class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-purple-100 text-purple-800 border border-purple-200">
+              ☑ Select ALL that apply
+            </span>
+          </div>
+          <span id="progressText" class="text-sm sm:text-base font-bold text-slate-600 tabular-nums">
+            Question 1 of 69
+          </span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 rounded-full transition-all duration-300" style="width: 1.45%"></div>
+        </div>
+      </div>
+
+      <!-- Question Text -->
+      <div class="mb-6">
+        <h2 id="questionText" class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-900 leading-snug">
+          Loading question...
+        </h2>
+      </div>
+
+      <!-- Options Container -->
+      <div id="optionsContainer" class="space-y-3 mb-6">
+        <!-- Option buttons dynamically rendered here -->
+      </div>
+
+      <!-- Multi-Select Submit Button -->
+      <div id="multiSubmitWrapper" class="hidden mb-5">
+        <button
+          id="submitMultiBtn"
+          type="button"
+          class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-base text-white bg-purple-600 hover:bg-purple-700 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-md"
+        >
+          Submit Selection
+        </button>
+      </div>
+
+      <!-- Feedback Banner -->
+      <div id="feedbackBanner" class="hidden rounded-2xl p-4 sm:p-5 mb-6 border-2 transition-all">
+        <div class="flex items-start gap-3">
+          <span id="feedbackIcon" class="text-2xl shrink-0">✅</span>
+          <div>
+            <p id="feedbackTitle" class="font-extrabold text-base sm:text-lg"></p>
+            <p id="feedbackDetail" class="text-sm sm:text-base mt-0.5 opacity-90"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Navigation -->
+      <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+        <p id="turnReminder" class="text-sm font-semibold text-slate-500">
+          Answering for: <span class="text-slate-800 font-bold">🥔 Baked Potatoes</span>
+        </p>
+        <button
+          id="nextBtn"
+          type="button"
+          disabled
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-base text-white bg-slate-900 hover:bg-slate-800 active:scale-[0.98] disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed transition-all shadow-sm"
+        >
+          <span id="nextBtnText">Next Question</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Victory / Summary Screen -->
+    <section id="victorySection" class="hidden bg-white rounded-3xl shadow-xl border border-amber-200/80 p-6 sm:p-10 text-center">
+      <div id="victoryEmoji" class="text-6xl sm:text-7xl mb-4">🏆</div>
+      <h2 id="victoryTitle" class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-2">
+        Game Complete!
+      </h2>
+      <p id="victorySubtitle" class="text-base sm:text-lg text-slate-600 mb-8">
+        All 69 questions have been answered.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-8">
+        <div id="finalCard0" class="p-5 rounded-2xl border-2 border-amber-200 bg-amber-50/60">
+          <div class="text-4xl mb-2">🥔</div>
+          <h3 class="font-extrabold text-xl text-slate-900">Baked Potatoes</h3>
+          <p id="finalScore0" class="text-4xl font-extrabold text-amber-600 mt-2 tabular-nums">0</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mt-1">Points</p>
+        </div>
+        <div id="finalCard1" class="p-5 rounded-2xl border-2 border-orange-200 bg-orange-50/60">
+          <div class="text-4xl mb-2">🍟</div>
+          <h3 class="font-extrabold text-xl text-slate-900">French Fries</h3>
+          <p id="finalScore1" class="text-4xl font-extrabold text-orange-600 mt-2 tabular-nums">0</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mt-1">Points</p>
+        </div>
+      </div>
+
+      <button
+        id="playAgainBtn"
+        type="button"
+        class="inline-flex items-center gap-2 px-8 py-4 rounded-2xl font-extrabold text-lg text-white bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 active:scale-[0.98] transition-all shadow-lg"
+      >
+        <span>🔀</span>
+        <span>Play Again (New Random Order)</span>
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // COMPLETE QUESTION BANK (ALL 69 QUESTIONS VERBATIM WITH FULL CONTEXT)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // --- Disease Detectives (39 Questions) ---
+      {
+        category: "Disease Detectives",
+        question: "What type of surveillance method would include Public Health agencies reaching out to local doctor’s offices and hospitals to determine the number of cases in a community?",
+        options: ["Active Surveillance", "Passive Surveillance", "Sentinel Surveillance", "Sporadic Surveillance", "Observational Surveillance"],
+        correct: [0],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Which stage of the Chain of Infection does using vaccinations target?",
+        options: ["Reservoir", "Mode of Transmission", "Susceptible Host", "Agent", "Vector"],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Which famous scientist is credited with creating a genetic sequencing technology that allowed for the sequencing of the human genome?",
+        options: ["John Snow", "Fredrick Sanger", "John Gaunt", "Alexander Flemming", "James Watson"],
+        correct: [1],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Which of the following best describes the Period of Communicability?",
+        options: [
+          "Potential illness exists in the tissues but has not become a part of the normal flora",
+          "The infectious agent begins rapid tissue replication",
+          "Associated with the period of clinical illness",
+          "Infectious period where you may not feel symptomatic but can spread illness",
+          "The exact moment a host is infected"
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "The worldwide control of the polio virus best fits which of the following levels of infectious control?",
+        options: ["Elimination", "Eradication", "Control", "Extinction", "Suppression"],
+        correct: [1],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "In the relationship between Flora the Fish and Francesca the Fish, Flora takes care of cooking dinner while Francesca washes the dishes after dinner. What type of symbiotic relationship do they have?",
+        options: ["Parasitism", "Commensalism", "Mutualism", "Cohabitation"],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "One day Alex shows up to school coughing and sneezing, oftentimes not covering his mouth or nose. A few days later the rest of his class is experiencing similar symptoms. Which of the following Modes of Transmission best explains how Alex spread his illness?",
+        options: ["Indirect Transmission", "Direct Transmission", "Airborne Transmission", "Fecal Oral Transmission", "Droplet Transmission"],
+        correct: [4],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Onkushmi is a rare chronic disease that has developed in a specific subsection of the North American population. It causes extreme headaches, fatigue, and brain aneurysms, and it is seemingly impossible to detect where the condition came from. Nonetheless, researchers would like to study the condition. Which of the following best describes the type of study they should conduct?",
+        options: ["Case Study", "Correlation Study", "Double Blind Study", "Cross-sectional Study", "Look Ahead Study"],
+        correct: [0],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Which of the following describes a Zoonotic Disease?",
+        options: [
+          "An inanimate object that is able to spread illness to a human source",
+          "An animal intermediary that aids in the transmission of a disease",
+          "A disease that begins in animals and is spread to humans who become infected",
+          "A disease that solely impacts the animal population",
+          "A disease that solely impacts animals in a zoo"
+        ],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Which of the following Bradford-Hill Criteria is used to describe that if a causal agent did not come before the effect, there is no association?",
+        options: ["Coherence", "Plausibility", "Temporality", "Consistency", "Cause and effect clause"],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Which answer choice best describes the role that Relative Risk plays in epidemiological studies?",
+        options: [
+          "Probability of a factor occurring in disease vs. no disease",
+          "Probability of a factor occurring in exposed vs. not exposed",
+          "Used to evaluate the effectiveness of a particular agent or reservoir",
+          "Is insignificant in studies that do not have an experimental variable"
+        ],
+        correct: [1],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Which of the following is NOT a reason why Herd Immunity is difficult to achieve?",
+        options: [
+          "Asymptomatic Carriers",
+          "Unequal Distribution of Availability",
+          "Vaccine hesitancy from many populations",
+          "Lack of effective vaccination technologies"
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Which of the following is best defined as the degree to which a population with confirmed disease fall ill or die?",
+        options: ["Mortality", "Morbidity", "Virulence", "Pathogenicity", "Transference"],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Which of the following epicurve types is characterized by a prolonged exposure period with an incubation period, and then a quick decline?",
+        options: ["Intermittent Source", "Continued Common Source", "Point Source", "Propagated Progressive Source"],
+        correct: [1],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Select ALL of the following pieces of information usually included in a Case Definition:",
+        options: ["Geographical Location", "Time of Onset", "Infected Persons", "Infected Persons Contact information"],
+        correct: [0, 1, 2, 3],
+        multi: true
+      },
+      {
+        category: "Disease Detectives",
+        question: "Select ALL of the following steps which would be included in a traditional Outbreak Investigation:",
+        options: ["Prepare for Field Work", "Verify the Diagnosis", "Communicate Findings to the Community", "Reconcile/Work with local Labs"],
+        correct: [0, 1, 2, 3],
+        multi: true
+      },
+      {
+        category: "Disease Detectives",
+        question: "Which of the following scenarios would be an example of an endemic disease?",
+        options: [
+          "A disease that is present in some enclaves of a wider geographic area",
+          "A disease that is sometimes present in the entirety of a geographic area",
+          "A disease with fluctuating rates of illness across the calendar year",
+          "A disease that is constant in the geographic population at all times"
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "In the 1850s there were significant cholera outbreaks across England due to unsanitary water conditions at communal wells. What scientist is most associated with studying these outbreaks and creating the Spot Map to track the outbreaks across the city?",
+        options: ["John Snow", "John Gaunt", "William Farr", "Robert Koch"],
+        correct: [0],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Latency is typically associated with which category of disease?",
+        options: ["Chronic Disease", "Infectious Disease", "Parasitic Disease", "Zoonotic Disease"],
+        correct: [0],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Which of the following pathogens is associated with foodborne illness from soft cheese?",
+        options: ["Listeria", "Salmonella", "E. coli", "Campylobacter", "Streptococcus"],
+        correct: [0],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "What is the type of epidemiology that is focused on asking the why/how questions of disease infection and disease spread?",
+        options: ["Descriptive", "Experimental", "Analytical", "Investigative"],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "According to the Boyceville test key, which of the following is NOT considered to be a Portal of Exit?",
+        options: ["Tears", "Blood", "Respiratory Tract", "Skin"],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "What type of study is the best for using an odds ratio?",
+        options: ["Case control", "Prospective", "Look Back", "Randomized Controlled Trial", "Cohort"],
+        correct: [0],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Vector-borne diseases are diseases that are transmitted human to human by an animal intermediary. Select ALL of the following that are examples of vector-borne diseases:",
+        options: ["Malaria", "Chagas Disease", "Dengue Fever", "Rocky Mountain Spotted Fever", "Zika"],
+        correct: [0, 1, 2, 3, 4],
+        multi: true
+      },
+      {
+        category: "Disease Detectives",
+        question: "Which of the following terms is defined as the systemic, ongoing collection, analysis, interpretation, and dissemination of health data for disease control and prevention?",
+        options: ["Epidemiology", "Public Health Surveillance", "Research", "Public Health"],
+        correct: [1],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Which of the following methods of transmission is most often involved in the transmission of diarrheal disease?",
+        options: ["Vector borne", "Airborne", "Respiratory droplets", "Fecal-Oral", "Fomite transmission"],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "What is the optimal temperature to store food to prevent spoilage?",
+        options: ["Less than 40 degrees F", "40 - 65 degrees F", "65 - 82.5 degrees F", "> 82.5 degrees F"],
+        correct: [0],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Context: In 1992, the fast-food chain Jack in the Box had a massive E. coli O157:H7 outbreak from beef patties that infected 732 people and killed 4 children across 4 states. Following this outbreak, which government agency was responsible for changing the recommended internal temperature of cooked hamburgers from 140°F to 165°F?",
+        options: [
+          "United States Department of Agriculture (USDA)",
+          "Food Safety Inspection Service (FSIS)",
+          "Food and Drug Administration (FDA)",
+          "Centers for Disease Control (CDC)"
+        ],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "What type of organism is E. coli O157:H7?",
+        options: ["Fungus", "Virus", "Prion", "Bacteria", "Spore"],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Context: In January 1993, lead epidemiologist Dr. John Kobayashi investigated a cluster of children with bloody diarrhea and HUS linked to undercooked hamburger patties at a Seattle Jack in the Box. Patrons who ate at that restaurant over a specified time frame were sent surveys and interviewed about what they ate, whether they had symptoms, and the onset and duration of illness. What type of study did Dr. Kobayashi perform?",
+        options: ["Cohort", "Double Blind", "Case Controlled", "Prospective"],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Context: During the 1993 Seattle Jack in the Box E. coli outbreak, Dr. John Kobayashi performed a case-control study by surveying and interviewing patrons about what they ate and their symptoms. What is a potential flaw with this type of study?",
+        options: [
+          "Recall bias where persons interviewed may recall events differently than what actually happened.",
+          "Cannot confirm temporality where one cannot determine whether the exposure came before the outcome.",
+          "Lengthy and expensive where a long period of time is needed to confirm outcomes.",
+          "Causation vs correlation where associations may be found, but causation is unable to be proven.",
+          "Selection bias where those interviewed may not be representative of the population affected."
+        ],
+        correct: [0],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Context: The 1992–1993 Jack in the Box E. coli O157:H7 outbreak was traced to undercooked beef patties served at the restaurant. Which of the following is the most likely way this outbreak could have been prevented?",
+        options: [
+          "Ensuring all employees wash their hands for a minimum of 1 minute after using the restroom and before returning to work.",
+          "Having all kitchen employees wear masks to avoid droplet contamination while handling food.",
+          "Checking temperatures of all employees before starting a shift.",
+          "Washing all produce used on hamburgers (lettuce, tomatoes, etc.) at a consistent temperature of 82.5 degrees F prior to serving.",
+          "Cooking all meat to a temperature of 155 degrees F prior to serving."
+        ],
+        correct: [4],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "An 18-month-old child of two parents who worked in an affected Jack in the Box ate a hamburger during the time frame concerning for contaminated meat. He had no symptoms, so his parents continued to send him to daycare while tests for E. coli were pending. Two days later, a 17-month-old he spent significant time with at daycare was hospitalized with severe dehydration and bloody diarrhea. The 18-month-old with no symptoms can be identified as a ______________.",
+        options: ["Vector", "Carrier", "Patient zero", "Problem child"],
+        correct: [1],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Why is it important to identify individuals without symptoms that test positive for a disease?",
+        options: [
+          "They can show that it is safe to have a disease so people will not panic.",
+          "They are at a higher probability of dying without treatment.",
+          "They can donate blood to sick individuals to help speed their recovery.",
+          "They can unknowingly pass the disease to others and propagate an outbreak."
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "What is the term used to describe the severity of a disease that an agent causes in a host?",
+        options: ["Infectivity", "Mortality", "Virulence", "Lethality"],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "In an epi curve, an outlier can be defined as:",
+        options: [
+          "Cases that are failed to be diagnosed.",
+          "Cases that are linked directly to the index case.",
+          "Cases that occur at the beginning or end of the outbreak.",
+          "Cases that stand apart from the overall pattern."
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Select ALL of the following that represent information an epi curve can provide:",
+        options: [
+          "The magnitude of an outbreak",
+          "The severity of symptoms in affected individuals",
+          "The distribution of cases over time",
+          "The cause of the outbreak",
+          "The presence or absence of outliers",
+          "All of the above"
+        ],
+        correct: [0, 2, 4],
+        multi: true
+      },
+      {
+        category: "Disease Detectives",
+        question: "Which of the following terms best describes the COVID-19 outbreak in 2020–2021?",
+        options: ["Endemic", "Epidemic", "Pandemic", "Steady state"],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Disease Detectives",
+        question: "Which of the following terms best describes COVID-19 today?",
+        options: ["Epidemic", "Endemic", "Pandemic", "Steady state"],
+        correct: [1],
+        multi: false
+      },
+
+      // --- Anatomy & Physiology: Respiratory System (11 Questions) ---
+      {
+        category: "Anatomy & Physiology: Respiratory",
+        question: "Gas exchange in the lungs occurs in the:",
+        options: ["Trachea", "Alveoli", "Bronchi", "Bronchioles"],
+        correct: [1],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Respiratory",
+        question: "When breathing in, the diaphragm ____ and the muscles between the ribs ____.",
+        options: ["Contracts, contract", "Relaxes, contract", "Contracts, relax", "Relaxes, relax"],
+        correct: [0],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Respiratory",
+        question: "Which of the following is not part of the respiratory system?",
+        options: ["Diaphragm", "Oral cavity", "Bronchus", "Esophagus"],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Respiratory",
+        question: "In the oxygen dissociation curve, which of the following is associated with Le Chatelier's Principle?",
+        options: ["Lower CO2", "Lower temperature", "Higher Hb-O2 affinity", "Lower pH"],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Respiratory",
+        question: "Which of the following is not a function of the respiratory system?",
+        options: [
+          "Contributes to the process of smelling",
+          "Delivers oxygen to the cells in the body",
+          "Protects body from harmful odors",
+          "Delivers nutrients to the cells in the body"
+        ],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Respiratory",
+        question: "Emphysema and chronic bronchitis are the most common conditions of:",
+        options: ["Asthma", "COPD", "Tuberculosis", "Pleurisy"],
+        correct: [1],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Respiratory",
+        question: "Air in the respiratory system flows as a result of:",
+        options: [
+          "Pressure difference between the lungs and the ribs",
+          "Pressure difference between the nasal cavity and the lungs",
+          "Pressure differences between the atmosphere and the gas inside the lungs",
+          "Pressure difference between the oral cavity and the lungs"
+        ],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Respiratory",
+        question: "Which of the following cell types is not part of the respiratory epithelium?",
+        options: ["Cilia cell", "Goblet cell", "Basal cell", "Celiac cell"],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Respiratory",
+        question: "The right lung has _____ lobes while the left lung has _____ lobes.",
+        options: ["2, 3", "2, 2", "3, 2", "3, 3"],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Respiratory",
+        question: "The right lung provides space for the ___ while the left lung provides space for the ____.",
+        options: ["Heart, liver", "Liver, heart", "Stomach, heart", "Heart, stomach"],
+        correct: [1],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Respiratory",
+        question: "The volume of gas breathed with each normal breath is known as the:",
+        options: ["Total lung capacity", "Residual volume", "Tidal volume", "Functional residual capacity"],
+        correct: [2],
+        multi: false
+      },
+
+      // --- Anatomy & Physiology: Digestive System (12 Questions) ---
+      {
+        category: "Anatomy & Physiology: Digestive",
+        question: "How does food move through the digestive system?",
+        options: ["By chewing", "By cilia", "By absorption", "By muscle contractions"],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Digestive",
+        question: "What does the liver do to help digestion?",
+        options: ["It produces enzymes", "Neutralizes stomach acid", "Produces bile", "Regulates insulin"],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Digestive",
+        question: "Which of the following can harm the intestinal lining?",
+        options: ["Antibiotic", "Aspirin", "All of the above", "None of the above"],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Digestive",
+        question: "Which of the following enzymes does not play a role in the digestive system?",
+        options: ["Amylase", "Lipase", "Protease", "Oxidase"],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Digestive",
+        question: "The ___ muscles of the stomach relax to let food enter, and the ____ muscles mix food with digestive juices.",
+        options: ["Upper, upper", "Lower, lower", "Lower, upper", "Upper, lower"],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Digestive",
+        question: "The _____ folds over the windpipe to prevent choking and to allow food to pass into the esophagus.",
+        options: ["Esophagus", "Sphincter", "Epiglottis", "Chyme"],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Digestive",
+        question: "Where does the digestive process start?",
+        options: ["Esophagus", "Epiglottis", "Mouth", "Stomach"],
+        correct: [2],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Digestive",
+        question: "The pancreas creates enzymes that break down:",
+        options: ["Carbohydrates", "Fats", "Proteins", "All of the above"],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Digestive",
+        question: "The liver creates digestive juice that helps to break down:",
+        options: ["Fat", "Sugar", "Protein", "Vitamins"],
+        correct: [0],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Digestive",
+        question: "How do the cells lining the stomach and small intestine control digestion?",
+        options: ["By secreting bile", "By secreting hormones", "By secreting insulin", "By secreting water"],
+        correct: [1],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Digestive",
+        question: "Crohn’s disease involves chronic inflammation of the _____.",
+        options: ["Esophagus", "Small intestine", "Stomach", "Bladder"],
+        correct: [1],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Digestive",
+        question: "What is the pH of stomach acid?",
+        options: ["2", "5", "7", "10"],
+        correct: [0],
+        multi: false
+      },
+
+      // --- Anatomy & Physiology: Immune System (7 Questions) ---
+      {
+        category: "Anatomy & Physiology: Immune",
+        question: "What autoimmune disease involves attack of the thyroid?",
+        options: ["Hashimoto’s disease", "Hyperthyroidism", "Hypothyroidism", "Myasthenia gravis"],
+        correct: [0],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Immune",
+        question: "Which of the following is not part of the immune system?",
+        options: ["Bone marrow", "Adenoids", "Peyer's patches", "Thyroid"],
+        correct: [3],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Immune",
+        question: "Carbon dioxide is _________ soluble than oxygen and diffuses more _________ across the alveolar-capillary membrane.",
+        options: ["More, rapidly", "Less, rapidly", "More, slowly", "Less, slowly"],
+        correct: [0],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Immune",
+        question: "Which of the following is an acute, whole-body, life-threatening allergic reaction?",
+        options: ["Anaphylactic shock", "Arthus reaction", "Contact dermatitis", "Rheumatoid arthritis"],
+        correct: [0],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Immune",
+        question: "Which of the following is a macromolecule that elicits an immune response by lymphocytes?",
+        options: ["Antibody", "Antigen", "Red blood cells", "Lymphocytes"],
+        correct: [1],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Immune",
+        question: "____ is a surface protein present on most cytotoxic cells. _____ is a surface protein found on most helper T cells.",
+        options: ["CD 4, CD 8", "CD 8, CD 4", "CD 4, CD 4", "CD 8, CD 8"],
+        correct: [1],
+        multi: false
+      },
+      {
+        category: "Anatomy & Physiology: Immune",
+        question: "The acquired immune system:",
+        options: [
+          "Is always active",
+          "Cannot target a specific invader",
+          "Has immunologic memory",
+          "Is mediated by neutrophils, basophils and eosinophils",
+          "Is the more primitive form of immunity"
+        ],
+        correct: [2],
+        multi: false
+      }
+    ];
+
+    // =========================================================================
+    // GAME STATE
+    // =========================================================================
+    const TEAMS = [
+      { name: "Baked Potatoes", emoji: "🥔" },
+      { name: "French Fries", emoji: "🍟" }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D", "E", "F"];
+
+    let shuffledQuestions = [];
+    let currentIndex = 0;
+    let scores = [0, 0];
+    let activeTeam = 0; // 0 = Baked Potatoes, 1 = French Fries
+    let answered = false;
+    let selectedIndices = new Set();
+
+    // =========================================================================
+    // DOM ELEMENTS
+    // =========================================================================
+    const teamCard0 = document.getElementById("teamCard0");
+    const teamCard1 = document.getElementById("teamCard1");
+    const turnBadge0 = document.getElementById("turnBadge0");
+    const turnBadge1 = document.getElementById("turnBadge1");
+    const score0El = document.getElementById("score0");
+    const score1El = document.getElementById("score1");
+
+    const quizSection = document.getElementById("quizSection");
+    const victorySection = document.getElementById("victorySection");
+
+    const categoryBadge = document.getElementById("categoryBadge");
+    const multiBadge = document.getElementById("multiBadge");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+
+    const multiSubmitWrapper = document.getElementById("multiSubmitWrapper");
+    const submitMultiBtn = document.getElementById("submitMultiBtn");
+
+    const feedbackBanner = document.getElementById("feedbackBanner");
+    const feedbackIcon = document.getElementById("feedbackIcon");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackDetail = document.getElementById("feedbackDetail");
+
+    const turnReminder = document.getElementById("turnReminder");
+    const nextBtn = document.getElementById("nextBtn");
+    const nextBtnText = document.getElementById("nextBtnText");
+
+    const restartBtn = document.getElementById("restartBtn");
+    const playAgainBtn = document.getElementById("playAgainBtn");
+
+    // Victory screen elements
+    const victoryEmoji = document.getElementById("victoryEmoji");
+    const victoryTitle = document.getElementById("victoryTitle");
+    const victorySubtitle = document.getElementById("victorySubtitle");
+    const finalScore0 = document.getElementById("finalScore0");
+    const finalScore1 = document.getElementById("finalScore1");
+    const finalCard0 = document.getElementById("finalCard0");
+    const finalCard1 = document.getElementById("finalCard1");
+
+    // =========================================================================
+    // UTILITY: FISHER-YATES SHUFFLE
+    // =========================================================================
+    function fisherYatesShuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // =========================================================================
+    // SCOREBOARD & TURN MANAGEMENT
+    // =========================================================================
+    function updateScoreboardUI(celebrateTeamIndex = null) {
+      score0El.textContent = scores[0];
+      score1El.textContent = scores[1];
+
+      // Update active team styling for Baked Potatoes (0)
+      if (activeTeam === 0) {
+        teamCard0.className = "relative flex items-center justify-between p-3 sm:p-3.5 rounded-2xl border-2 cursor-pointer transition-all duration-200 select-none bg-amber-50/90 border-amber-500 ring-2 ring-amber-400/30 shadow-md";
+        turnBadge0.classList.remove("hidden");
+      } else {
+        teamCard0.className = "relative flex items-center justify-between p-3 sm:p-3.5 rounded-2xl border-2 cursor-pointer transition-all duration-200 select-none bg-white border-slate-200 hover:border-amber-300";
+        turnBadge0.classList.add("hidden");
+      }
+
+      // Update active team styling for French Fries (1)
+      if (activeTeam === 1) {
+        teamCard1.className = "relative flex items-center justify-between p-3 sm:p-3.5 rounded-2xl border-2 cursor-pointer transition-all duration-200 select-none bg-orange-50/90 border-orange-500 ring-2 ring-orange-400/30 shadow-md";
+        turnBadge1.classList.remove("hidden");
+      } else {
+        teamCard1.className = "relative flex items-center justify-between p-3 sm:p-3.5 rounded-2xl border-2 cursor-pointer transition-all duration-200 select-none bg-white border-slate-200 hover:border-orange-300";
+        turnBadge1.classList.add("hidden");
+      }
+
+      // Update turn reminder in quiz card footer
+      const team = TEAMS[activeTeam];
+      turnReminder.innerHTML = `Answering for: <span class="text-slate-900 font-bold">${team.emoji} ${team.name}</span>`;
+
+      // Subtle celebratory highlight when a point is awarded
+      if (celebrateTeamIndex !== null) {
+        const card = celebrateTeamIndex === 0 ? teamCard0 : teamCard1;
+        card.classList.add("scale-[1.02]", "ring-4", "ring-emerald-400/50");
+        setTimeout(() => {
+          card.classList.remove("scale-[1.02]", "ring-4", "ring-emerald-400/50");
+        }, 650);
+      }
+    }
+
+    function setActiveTeam(teamIdx) {
+      activeTeam = teamIdx;
+      updateScoreboardUI();
+    }
+
+    function adjustScore(teamIdx, delta) {
+      scores[teamIdx] = Math.max(0, scores[teamIdx] + delta);
+      updateScoreboardUI();
+    }
+
+    // =========================================================================
+    // RENDER CURRENT QUESTION
+    // =========================================================================
+    function getCategoryStyle(category) {
+      if (category === "Disease Detectives") {
+        return "bg-teal-100 text-teal-900 border border-teal-200";
+      }
+      if (category.includes("Respiratory")) {
+        return "bg-sky-100 text-sky-900 border border-sky-200";
+      }
+      if (category.includes("Digestive")) {
+        return "bg-amber-100 text-amber-900 border border-amber-200";
+      }
+      return "bg-rose-100 text-rose-900 border border-rose-200";
+    }
+
+    function renderQuestion() {
+      const q = shuffledQuestions[currentIndex];
+      answered = false;
+      selectedIndices.clear();
+
+      // Show quiz, hide victory
+      quizSection.classList.remove("hidden");
+      victorySection.classList.add("hidden");
+
+      // Update progress & badges
+      const total = shuffledQuestions.length;
+      progressText.textContent = `Question ${currentIndex + 1} of ${total}`;
+      progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      categoryBadge.textContent = q.category;
+      categoryBadge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-bold tracking-wide ${getCategoryStyle(q.category)}`;
+
+      if (q.multi) {
+        multiBadge.classList.remove("hidden");
+        multiSubmitWrapper.classList.remove("hidden");
+        submitMultiBtn.disabled = true;
+      } else {
+        multiBadge.classList.add("hidden");
+        multiSubmitWrapper.classList.add("hidden");
+      }
+
+      // Render question text
+      questionText.textContent = q.question;
+
+      // Reset feedback & next button
+      feedbackBanner.classList.add("hidden");
+      nextBtn.disabled = true;
+      nextBtnText.textContent = currentIndex === total - 1 ? "View Final Results" : "Next Question";
+
+      // Render options
+      optionsContainer.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.index = idx;
+        btn.className =
+          "option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-400 hover:bg-amber-50/40 active:scale-[0.995] transition-all duration-150 flex items-center gap-3.5 group";
+
+        btn.innerHTML = `
+          <span class="option-letter w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-amber-100 text-slate-700 group-hover:text-amber-900 font-extrabold text-sm flex items-center justify-center shrink-0 transition-colors">
+            ${LETTERS[idx]}
+          </span>
+          <span class="text-base sm:text-lg font-medium text-slate-800 leading-snug flex-1">${optText}</span>
+          <span class="option-status text-lg shrink-0 hidden"></span>
+        `;
+
+        btn.addEventListener("click", () => handleOptionClick(idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      updateScoreboardUI();
+    }
+
+    // =========================================================================
+    // HANDLE OPTION SELECTION & ANSWER REVEAL
+    // =========================================================================
+    function handleOptionClick(idx) {
+      if (answered) return;
+      const q = shuffledQuestions[currentIndex];
+
+      if (q.multi) {
+        // Toggle selection for multi-select questions
+        if (selectedIndices.has(idx)) {
+          selectedIndices.delete(idx);
+        } else {
+          selectedIndices.add(idx);
+        }
+        updateMultiSelectionUI();
+      } else {
+        // Single-choice: immediately reveal answer
+        selectedIndices.add(idx);
+        revealAnswer();
+      }
+    }
+
+    function updateMultiSelectionUI() {
+      const buttons = optionsContainer.querySelectorAll(".option-btn");
+      buttons.forEach((btn) => {
+        const idx = Number(btn.dataset.index);
+        const letterEl = btn.querySelector(".option-letter");
+        if (selectedIndices.has(idx)) {
+          btn.className =
+            "option-btn w-full text-left p-4 rounded-2xl border-2 border-purple-500 bg-purple-50/70 transition-all duration-150 flex items-center gap-3.5 shadow-sm";
+          letterEl.className =
+            "option-letter w-9 h-9 rounded-xl bg-purple-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0";
+        } else {
+          btn.className =
+            "option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-400 hover:bg-amber-50/40 transition-all duration-150 flex items-center gap-3.5 group";
+          letterEl.className =
+            "option-letter w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-amber-100 text-slate-700 group-hover:text-amber-900 font-extrabold text-sm flex items-center justify-center shrink-0";
+        }
+      });
+      submitMultiBtn.disabled = selectedIndices.size === 0;
+    }
+
+    function revealAnswer() {
+      if (answered) return;
+      answered = true;
+
+      const q = shuffledQuestions[currentIndex];
+      const correctSet = new Set(q.correct);
+
+      // Check if exact set of correct answers was selected
+      const isCorrect =
+        selectedIndices.size === correctSet.size &&
+        [...selectedIndices].every((i) => correctSet.has(i));
+
+      // Lock and style all option buttons
+      const buttons = optionsContainer.querySelectorAll(".option-btn");
+      buttons.forEach((btn) => {
+        const idx = Number(btn.dataset.index);
+        const letterEl = btn.querySelector(".option-letter");
+        const statusEl = btn.querySelector(".option-status");
+        btn.disabled = true;
+
+        const isOptionCorrect = correctSet.has(idx);
+        const isOptionSelected = selectedIndices.has(idx);
+
+        if (isOptionCorrect) {
+          btn.className =
+            "option-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 flex items-center gap-3.5 shadow-sm cursor-default";
+          letterEl.className =
+            "option-letter w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0";
+          statusEl.textContent = "✅";
+          statusEl.classList.remove("hidden");
+        } else if (isOptionSelected && !isOptionCorrect) {
+          btn.className =
+            "option-btn w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 flex items-center gap-3.5 cursor-default";
+          letterEl.className =
+            "option-letter w-9 h-9 rounded-xl bg-rose-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0";
+          statusEl.textContent = "❌";
+          statusEl.classList.remove("hidden");
+        } else {
+          btn.className =
+            "option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-100 bg-slate-50/70 opacity-65 flex items-center gap-3.5 cursor-default";
+          letterEl.className =
+            "option-letter w-9 h-9 rounded-xl bg-slate-200 text-slate-500 font-extrabold text-sm flex items-center justify-center shrink-0";
+        }
+      });
+
+      // Hide multi-select submit button after submission
+      if (q.multi) {
+        multiSubmitWrapper.classList.add("hidden");
+      }
+
+      // Award point & show feedback banner
+      const team = TEAMS[activeTeam];
+      const correctLabels = q.correct.map((i) => `${LETTERS[i]}) ${q.options[i]}`).join(" • ");
+
+      feedbackBanner.classList.remove("hidden");
+      if (isCorrect) {
+        scores[activeTeam] += 1;
+        updateScoreboardUI(activeTeam);
+
+        feedbackBanner.className =
+          "rounded-2xl p-4 sm:p-5 mb-6 border-2 bg-emerald-50 border-emerald-300 text-emerald-900 transition-all";
+        feedbackIcon.textContent = "🎉";
+        feedbackTitle.textContent = `Correct! +1 point to ${team.emoji} ${team.name}`;
+        feedbackDetail.textContent = `Answer: ${correctLabels}`;
+      } else {
+        feedbackBanner.className =
+          "rounded-2xl p-4 sm:p-5 mb-6 border-2 bg-rose-50 border-rose-300 text-rose-900 transition-all";
+        feedbackIcon.textContent = "💡";
+        feedbackTitle.textContent = `Incorrect — No point awarded to ${team.emoji} ${team.name}`;
+        feedbackDetail.textContent = `Correct answer: ${correctLabels}`;
+      }
+
+      // Enable Next Question button
+      nextBtn.disabled = false;
+    }
+
+    // =========================================================================
+    // NAVIGATION & VICTORY SCREEN
+    // =========================================================================
+    function handleNext() {
+      if (currentIndex < shuffledQuestions.length - 1) {
+        currentIndex += 1;
+        // Automatically alternate active team on each new question
+        activeTeam = activeTeam === 0 ? 1 : 0;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showVictoryScreen();
+      }
+    }
+
+    function showVictoryScreen() {
+      quizSection.classList.add("hidden");
+      victorySection.classList.remove("hidden");
+
+      finalScore0.textContent = scores[0];
+      finalScore1.textContent = scores[1];
+
+      // Reset highlight rings
+      finalCard0.className = "p-5 rounded-2xl border-2 border-amber-200 bg-amber-50/60";
+      finalCard1.className = "p-5 rounded-2xl border-2 border-orange-200 bg-orange-50/60";
+
+      if (scores[0] > scores[1]) {
+        victoryEmoji.textContent = "🏆🥔";
+        victoryTitle.textContent = "Baked Potatoes Win!";
+        victorySubtitle.textContent = `Congratulations to Baked Potatoes with ${scores[0]} points across all ${shuffledQuestions.length} questions!`;
+        finalCard0.className = "p-5 rounded-2xl border-2 border-amber-500 bg-amber-50 ring-4 ring-amber-300/40 shadow-md";
+      } else if (scores[1] > scores[0]) {
+        victoryEmoji.textContent = "🏆🍟";
+        victoryTitle.textContent = "French Fries Win!";
+        victorySubtitle.textContent = `Congratulations to French Fries with ${scores[1]} points across all ${shuffledQuestions.length} questions!`;
+        finalCard1.className = "p-5 rounded-2xl border-2 border-orange-500 bg-orange-50 ring-4 ring-orange-300/40 shadow-md";
+      } else {
+        victoryEmoji.textContent = "🤝🏆";
+        victoryTitle.textContent = "It's a Tie!";
+        victorySubtitle.textContent = `Both Baked Potatoes and French Fries finished with ${scores[0]} points across all ${shuffledQuestions.length} questions!`;
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startNewGame() {
+      shuffledQuestions = fisherYatesShuffle(QUESTION_BANK);
+      currentIndex = 0;
+      scores = [0, 0];
+      activeTeam = 0;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    teamCard0.addEventListener("click", () => setActiveTeam(0));
+    teamCard1.addEventListener("click", () => setActiveTeam(1));
+
+    teamCard0.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setActiveTeam(0);
+      }
+    });
+    teamCard1.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setActiveTeam(1);
+      }
+    });
+
+    document.querySelectorAll(".score-adjust-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation(); // Prevent switching active turn when adjusting score
+        const teamIdx = Number(btn.dataset.team);
+        const delta = Number(btn.dataset.delta);
+        adjustScore(teamIdx, delta);
+      });
+    });
+
+    submitMultiBtn.addEventListener("click", revealAnswer);
+    nextBtn.addEventListener("click", handleNext);
+    restartBtn.addEventListener("click", startNewGame);
+    playAgainBtn.addEventListener("click", startNewGame);
+
+    // Initialize game on load
+    startNewGame();
+  </script>
+</body>
+</html>
