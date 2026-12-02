@@ -1,4 +1,4 @@
-
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -196,12 +196,28 @@
       </div>
 
       <!-- Feedback Banner -->
-      <div id="feedbackBanner" class="hidden rounded-2xl p-4 sm:p-5 mb-6 border-2 transition-all">
+      <div id="feedbackBanner" class="hidden rounded-2xl p-4 sm:p-5 mb-4 border-2 transition-all">
         <div class="flex items-start gap-3">
           <span id="feedbackIcon" class="text-2xl shrink-0">✅</span>
           <div>
             <p id="feedbackTitle" class="font-extrabold text-base sm:text-lg"></p>
             <p id="feedbackDetail" class="text-sm sm:text-base mt-0.5 opacity-90"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explanation Panel (hidden until a selection is made/submitted) -->
+      <div
+        id="explanationBox"
+        class="hidden rounded-2xl p-4 sm:p-5 mb-6 border-2 border-amber-200 bg-amber-50/80 text-slate-800 transition-all duration-300"
+      >
+        <div class="flex items-start gap-3">
+          <span class="text-2xl shrink-0" aria-hidden="true">💡</span>
+          <div>
+            <h3 class="font-extrabold text-sm sm:text-base uppercase tracking-wider text-amber-900 mb-1">
+              Explanation
+            </h3>
+            <p id="explanationText" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
           </div>
         </div>
       </div>
@@ -262,7 +278,7 @@
 
   <script>
     // =========================================================================
-    // COMPLETE QUESTION BANK (ALL 69 QUESTIONS VERBATIM WITH FULL CONTEXT)
+    // COMPLETE QUESTION BANK (ALL 69 QUESTIONS WITH CONTEXT & EXPLANATIONS)
     // =========================================================================
     const QUESTION_BANK = [
       // --- Disease Detectives (39 Questions) ---
@@ -271,21 +287,24 @@
         question: "What type of surveillance method would include Public Health agencies reaching out to local doctor’s offices and hospitals to determine the number of cases in a community?",
         options: ["Active Surveillance", "Passive Surveillance", "Sentinel Surveillance", "Sporadic Surveillance", "Observational Surveillance"],
         correct: [0],
-        multi: false
+        multi: false,
+        explanation: "Active surveillance occurs when public health agencies proactively contact healthcare providers, hospitals, or laboratories to seek out case reports, rather than waiting for providers to submit them on their own (passive surveillance)."
       },
       {
         category: "Disease Detectives",
         question: "Which stage of the Chain of Infection does using vaccinations target?",
         options: ["Reservoir", "Mode of Transmission", "Susceptible Host", "Agent", "Vector"],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "Vaccinations stimulate the immune system of a susceptible host to build immunity against a specific pathogen, breaking the chain of infection by making the host no longer susceptible."
       },
       {
         category: "Disease Detectives",
         question: "Which famous scientist is credited with creating a genetic sequencing technology that allowed for the sequencing of the human genome?",
         options: ["John Snow", "Fredrick Sanger", "John Gaunt", "Alexander Flemming", "James Watson"],
         correct: [1],
-        multi: false
+        multi: false,
+        explanation: "Frederick Sanger developed the chain-termination ('Sanger') DNA sequencing method in 1977, which became the foundational technology used in the Human Genome Project."
       },
       {
         category: "Disease Detectives",
@@ -298,35 +317,40 @@
           "The exact moment a host is infected"
         ],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "The period of communicability (infectious period) is the time during which an infected person can transmit the infectious agent to others, which often begins before symptoms appear or continues even when a person is asymptomatic."
       },
       {
         category: "Disease Detectives",
         question: "The worldwide control of the polio virus best fits which of the following levels of infectious control?",
         options: ["Elimination", "Eradication", "Control", "Extinction", "Suppression"],
         correct: [1],
-        multi: false
+        multi: false,
+        explanation: "Eradication refers to the permanent worldwide reduction of a disease's incidence to zero through global efforts (such as the Global Polio Eradication Initiative), whereas elimination applies to a specific geographic region."
       },
       {
         category: "Disease Detectives",
         question: "In the relationship between Flora the Fish and Francesca the Fish, Flora takes care of cooking dinner while Francesca washes the dishes after dinner. What type of symbiotic relationship do they have?",
-        options: ["Parasitism", "Commensalism", "Mutualism", "Cohabitation"],
+        options: ["Parasitism", "Commensalism", "Mutualism", "Predation", "Cohabitation"],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "Mutualism is a symbiotic relationship in which both organisms benefit from the interaction—here, both Flora and Francesca share chores and benefit equally."
       },
       {
         category: "Disease Detectives",
         question: "One day Alex shows up to school coughing and sneezing, oftentimes not covering his mouth or nose. A few days later the rest of his class is experiencing similar symptoms. Which of the following Modes of Transmission best explains how Alex spread his illness?",
         options: ["Indirect Transmission", "Direct Transmission", "Airborne Transmission", "Fecal Oral Transmission", "Droplet Transmission"],
         correct: [4],
-        multi: false
+        multi: false,
+        explanation: "Coughing and sneezing release relatively large respiratory droplets that travel short distances and directly contact the mucous membranes of nearby people, which is the classic definition of droplet transmission."
       },
       {
         category: "Disease Detectives",
         question: "Onkushmi is a rare chronic disease that has developed in a specific subsection of the North American population. It causes extreme headaches, fatigue, and brain aneurysms, and it is seemingly impossible to detect where the condition came from. Nonetheless, researchers would like to study the condition. Which of the following best describes the type of study they should conduct?",
         options: ["Case Study", "Correlation Study", "Double Blind Study", "Cross-sectional Study", "Look Ahead Study"],
         correct: [0],
-        multi: false
+        multi: false,
+        explanation: "A case study (or case series) provides an in-depth examination of a rare or newly observed condition in a small number of patients, making it ideal for initial investigation when little is known about the disease's origin."
       },
       {
         category: "Disease Detectives",
@@ -339,14 +363,16 @@
           "A disease that solely impacts animals in a zoo"
         ],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "Zoonotic diseases (zoonoses) are infectious diseases caused by pathogens that jump from non-human animals to humans, such as rabies, Lyme disease, or avian influenza."
       },
       {
         category: "Disease Detectives",
         question: "Which of the following Bradford-Hill Criteria is used to describe that if a causal agent did not come before the effect, there is no association?",
         options: ["Coherence", "Plausibility", "Temporality", "Consistency", "Cause and effect clause"],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "Temporality is the only strictly essential Bradford-Hill criterion for causation: the suspected cause (exposure) must occur in time before the effect (disease)."
       },
       {
         category: "Disease Detectives",
@@ -358,7 +384,8 @@
           "Is insignificant in studies that do not have an experimental variable"
         ],
         correct: [1],
-        multi: false
+        multi: false,
+        explanation: "Relative Risk (RR) compares the probability (incidence) of developing a disease or outcome in an exposed group to the probability in an unexposed group."
       },
       {
         category: "Disease Detectives",
@@ -370,35 +397,40 @@
           "Lack of effective vaccination technologies"
         ],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "Modern medicine already possesses highly effective vaccination technologies; the main barriers to herd immunity are social, logistical, and biological factors like vaccine hesitancy, unequal access, and asymptomatic carriers."
       },
       {
         category: "Disease Detectives",
         question: "Which of the following is best defined as the degree to which a population with confirmed disease fall ill or die?",
         options: ["Mortality", "Morbidity", "Virulence", "Pathogenicity", "Transference"],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "Virulence measures the severity of disease caused by a pathogen—specifically the proportion of clinically apparent cases that result in severe illness or death."
       },
       {
         category: "Disease Detectives",
-        question: "Which of the following epicurve types is characterized by a prolonged exposure period with an incubation period, and then a quick decline?",
+        question: "Which of the following epi curve types is characterized by a prolonged exposure period with an incubation period, and then a quick decline?",
         options: ["Intermittent Source", "Continued Common Source", "Point Source", "Propagated Progressive Source"],
         correct: [1],
-        multi: false
+        multi: false,
+        explanation: "A continuous (continued) common-source outbreak shows a rise in cases that plateaus over a prolonged exposure period, followed by a sharp drop once the contamination source is removed or controlled."
       },
       {
         category: "Disease Detectives",
         question: "Select ALL of the following pieces of information usually included in a Case Definition:",
-        options: ["Geographical Location", "Time of Onset", "Infected Persons", "Infected Persons Contact information"],
+        options: ["Geographical Location", "Time of Onset", "Infected Persons", "Infected Persons' Contact Information"],
         correct: [0, 1, 2, 3],
-        multi: true
+        multi: true,
+        explanation: "A standard epidemiological case definition specifies clinical criteria alongside Person (who is affected), Place (geographical location), and Time (time of onset). The Boyceville 2025 answer key includes all four options (A, B, C, and D), as contact details are also collected during case tracking."
       },
       {
         category: "Disease Detectives",
         question: "Select ALL of the following steps which would be included in a traditional Outbreak Investigation:",
-        options: ["Prepare for Field Work", "Verify the Diagnosis", "Communicate Findings to the Community", "Reconcile/Work with local Labs"],
+        options: ["Prepare for Field Work", "Verify the Diagnosis", "Communicate Findings to the Community", "Reconcile/Work with Local Labs"],
         correct: [0, 1, 2, 3],
-        multi: true
+        multi: true,
+        explanation: "All four are integral parts of the CDC's classic outbreak investigation steps: preparing for field work, verifying the diagnosis (which involves working closely with local laboratories), and communicating findings to stakeholders and the community."
       },
       {
         category: "Disease Detectives",
@@ -410,81 +442,92 @@
           "A disease that is constant in the geographic population at all times"
         ],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "An endemic disease is one that is constantly present at a predictable, baseline level within a particular geographic area or population."
       },
       {
         category: "Disease Detectives",
-        question: "In the 1850s there were significant cholera outbreaks across England due to unsanitary water conditions at communal wells. What scientist is most associated with studying these outbreaks and creating the Spot Map to track the outbreaks across the city?",
+        question: "In the 1850s there were significant cholera outbreaks across England due to unsanitary water conditions at communal wells. Which scientist is most associated with studying these outbreaks and creating the Spot Map to track the outbreaks across the city?",
         options: ["John Snow", "John Gaunt", "William Farr", "Robert Koch"],
         correct: [0],
-        multi: false
+        multi: false,
+        explanation: "John Snow, known as the 'Father of Epidemiology,' mapped cholera cases during the 1854 London outbreak and traced the source to the contaminated Broad Street water pump."
       },
       {
         category: "Disease Detectives",
         question: "Latency is typically associated with which category of disease?",
         options: ["Chronic Disease", "Infectious Disease", "Parasitic Disease", "Zoonotic Disease"],
         correct: [0],
-        multi: false
+        multi: false,
+        explanation: "In epidemiology, the 'latency period' (time from exposure to the onset of disease) is typically used for chronic diseases like cancer or heart disease, whereas 'incubation period' is used for infectious diseases."
       },
       {
         category: "Disease Detectives",
         question: "Which of the following pathogens is associated with foodborne illness from soft cheese?",
         options: ["Listeria", "Salmonella", "E. coli", "Campylobacter", "Streptococcus"],
         correct: [0],
-        multi: false
+        multi: false,
+        explanation: "Listeria monocytogenes can grow at refrigeration temperatures and is famously associated with unpasteurized milk, soft cheeses (like queso fresco or brie), and deli meats."
       },
       {
         category: "Disease Detectives",
-        question: "What is the type of epidemiology that is focused on asking the why/how questions of disease infection and disease spread?",
+        question: "What is the type of epidemiology that is focused on asking the 'why' and 'how' questions of disease infection and disease spread?",
         options: ["Descriptive", "Experimental", "Analytical", "Investigative"],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "Analytical epidemiology investigates the causes and determinants of disease ('why' and 'how') by testing hypotheses with comparison groups, whereas descriptive epidemiology focuses on the 'who, what, where, and when.'"
       },
       {
         category: "Disease Detectives",
-        question: "According to the Boyceville test key, which of the following is NOT considered to be a Portal of Exit?",
+        question: "Which of the following is NOT considered to be a Portal of Exit?",
         options: ["Tears", "Blood", "Respiratory Tract", "Skin"],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "According to the official Boyceville 2025 test answer key, C (Respiratory Tract) is marked as the keyed answer. (Study note: In standard CDC epidemiology textbooks, the respiratory tract is actually a major portal of exit for pathogens via coughing or sneezing, while intact skin generally acts as a barrier.)"
       },
       {
         category: "Disease Detectives",
         question: "What type of study is the best for using an odds ratio?",
-        options: ["Case control", "Prospective", "Look Back", "Randomized Controlled Trial", "Cohort"],
+        options: ["Case-control", "Prospective", "Look Back", "Randomized Controlled Trial", "Cohort"],
         correct: [0],
-        multi: false
+        multi: false,
+        explanation: "Case-control studies start with outcome status (cases vs. controls) rather than exposure, so true incidence and relative risk cannot be directly calculated; instead, the odds ratio (OR) is used to estimate the strength of association."
       },
       {
         category: "Disease Detectives",
         question: "Vector-borne diseases are diseases that are transmitted human to human by an animal intermediary. Select ALL of the following that are examples of vector-borne diseases:",
         options: ["Malaria", "Chagas Disease", "Dengue Fever", "Rocky Mountain Spotted Fever", "Zika"],
         correct: [0, 1, 2, 3, 4],
-        multi: true
+        multi: true,
+        explanation: "All five are classic vector-borne diseases: Malaria, Dengue, and Zika are transmitted by mosquitoes; Chagas disease is spread by triatomine ('kissing') bugs; and Rocky Mountain Spotted Fever is transmitted by ticks."
       },
       {
         category: "Disease Detectives",
-        question: "Which of the following terms is defined as the systemic, ongoing collection, analysis, interpretation, and dissemination of health data for disease control and prevention?",
+        question: "Which of the following terms is defined as the systematic, ongoing collection, analysis, interpretation, and dissemination of health data for disease control and prevention?",
         options: ["Epidemiology", "Public Health Surveillance", "Research", "Public Health"],
         correct: [1],
-        multi: false
+        multi: false,
+        explanation: "This is the exact CDC definition of Public Health Surveillance—the continuous, systematic tracking of health-related data essential to planning, implementing, and evaluating public health practice."
       },
       {
         category: "Disease Detectives",
         question: "Which of the following methods of transmission is most often involved in the transmission of diarrheal disease?",
-        options: ["Vector borne", "Airborne", "Respiratory droplets", "Fecal-Oral", "Fomite transmission"],
+        options: ["Vector-borne", "Airborne", "Respiratory droplets", "Fecal-Oral", "Fomite transmission"],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "Most diarrheal pathogens (such as norovirus, rotavirus, cholera, and E. coli) are shed in feces and transmitted when microscopic fecal particles contaminate water, food, or hands and are subsequently ingested (fecal-oral route)."
       },
       {
         category: "Disease Detectives",
         question: "What is the optimal temperature to store food to prevent spoilage?",
-        options: ["Less than 40 degrees F", "40 - 65 degrees F", "65 - 82.5 degrees F", "> 82.5 degrees F"],
+        options: ["Less than 40°F", "40–65°F", "65–82.5°F", "Greater than 82.5°F"],
         correct: [0],
-        multi: false
+        multi: false,
+        explanation: "Keeping cold foods below 40°F (4°C) keeps them out of the USDA food safety 'Danger Zone' (40°F–140°F), where bacteria multiply rapidly."
       },
       {
         category: "Disease Detectives",
-        question: "Context: In 1992, the fast-food chain Jack in the Box had a massive E. coli O157:H7 outbreak from beef patties that infected 732 people and killed 4 children across 4 states. Following this outbreak, which government agency was responsible for changing the recommended internal temperature of cooked hamburgers from 140°F to 165°F?",
+        question: "Context: In 1992, the fast-food chain Jack in the Box had a massive E. coli O157:H7 outbreak from beef patties that infected 732 people and killed 4 children across 4 states. Which government agency was responsible for changing the recommended internal temperature of cooked hamburgers from 140°F to 165°F?",
         options: [
           "United States Department of Agriculture (USDA)",
           "Food Safety Inspection Service (FSIS)",
@@ -492,85 +535,94 @@
           "Centers for Disease Control (CDC)"
         ],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "Following the 1992–1993 Jack in the Box outbreak, the FDA updated its Food Code to raise the recommended internal cooking temperature for ground beef hamburgers to ensure lethal E. coli O157:H7 bacteria are killed."
       },
       {
         category: "Disease Detectives",
-        question: "What type of organism is E. coli O157:H7?",
+        question: "Context: In 1992, the fast-food chain Jack in the Box suffered a deadly outbreak of E. coli O157:H7 from contaminated beef patties. What type of organism is E. coli O157:H7?",
         options: ["Fungus", "Virus", "Prion", "Bacteria", "Spore"],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "Escherichia coli (E. coli) is a Gram-negative, rod-shaped bacterium; the O157:H7 strain produces Shiga toxin, which can cause severe bloody diarrhea and Hemolytic Uremic Syndrome (HUS)."
       },
       {
         category: "Disease Detectives",
-        question: "Context: In January 1993, lead epidemiologist Dr. John Kobayashi investigated a cluster of children with bloody diarrhea and HUS linked to undercooked hamburger patties at a Seattle Jack in the Box. Patrons who ate at that restaurant over a specified time frame were sent surveys and interviewed about what they ate, whether they had symptoms, and the onset and duration of illness. What type of study did Dr. Kobayashi perform?",
-        options: ["Cohort", "Double Blind", "Case Controlled", "Prospective"],
+        question: "Context: In January 1993, lead epidemiologist Dr. John Kobayashi investigated a cluster of children with bloody diarrhea and HUS linked to a Seattle Jack in the Box. Patrons who ate there were surveyed and interviewed about what they ate and whether they developed symptoms. What type of study did Dr. Kobayashi perform?",
+        options: ["Cohort", "Double Blind", "Case-Control", "Prospective", "Cross-sectional"],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "Dr. Kobayashi conducted a case-control study by identifying individuals who became ill (cases) and comparing their past food exposures at the restaurant with patrons who did not become ill (controls)."
       },
       {
         category: "Disease Detectives",
-        question: "Context: During the 1993 Seattle Jack in the Box E. coli outbreak, Dr. John Kobayashi performed a case-control study by surveying and interviewing patrons about what they ate and their symptoms. What is a potential flaw with this type of study?",
+        question: "Context: During the 1993 Seattle Jack in the Box E. coli outbreak, Dr. John Kobayashi conducted a Case-Control study by surveying and interviewing patrons about what they ate and their symptoms. What is a potential flaw with this type of study?",
         options: [
-          "Recall bias where persons interviewed may recall events differently than what actually happened.",
-          "Cannot confirm temporality where one cannot determine whether the exposure came before the outcome.",
-          "Lengthy and expensive where a long period of time is needed to confirm outcomes.",
-          "Causation vs correlation where associations may be found, but causation is unable to be proven.",
-          "Selection bias where those interviewed may not be representative of the population affected."
+          "Recall bias, where persons interviewed may recall events differently than what actually happened",
+          "Cannot confirm temporality, where one cannot determine whether the exposure came before the outcome",
+          "Lengthy and expensive, where a long period of time is needed to confirm outcomes",
+          "Causation vs. correlation, where associations may be found, but causation is unable to be proven",
+          "Selection bias, where those interviewed may not be representative of the population affected"
         ],
         correct: [0],
-        multi: false
+        multi: false,
+        explanation: "Because case-control studies are retrospective and rely on participants' memories of past exposures (such as what they ordered at a restaurant days earlier), they are especially vulnerable to recall bias—ill people often remember or scrutinize past meals differently than healthy controls."
       },
       {
         category: "Disease Detectives",
-        question: "Context: The 1992–1993 Jack in the Box E. coli O157:H7 outbreak was traced to undercooked beef patties served at the restaurant. Which of the following is the most likely way this outbreak could have been prevented?",
+        question: "Context: The 1992–1993 Jack in the Box E. coli O157:H7 outbreak originated from undercooked contaminated beef patties. Which of the following is the most likely way this outbreak could have been prevented?",
         options: [
-          "Ensuring all employees wash their hands for a minimum of 1 minute after using the restroom and before returning to work.",
-          "Having all kitchen employees wear masks to avoid droplet contamination while handling food.",
-          "Checking temperatures of all employees before starting a shift.",
-          "Washing all produce used on hamburgers (lettuce, tomatoes, etc.) at a consistent temperature of 82.5 degrees F prior to serving.",
-          "Cooking all meat to a temperature of 155 degrees F prior to serving."
+          "Ensuring all employees wash their hands for a minimum of 1 minute after using the restroom and before returning to work",
+          "Having all kitchen employees wear masks to avoid droplet contamination while handling food",
+          "Checking temperatures of all employees before starting a shift",
+          "Washing all produce used on hamburgers at a consistent temperature of 82.5°F prior to serving",
+          "Cooking all meat to a temperature of 155°F prior to serving"
         ],
         correct: [4],
-        multi: false
+        multi: false,
+        explanation: "E. coli O157:H7 was present inside the raw ground beef patties; thorough cooking to at least 155°F (and today 160°F for ground beef) destroys the bacteria and prevents infection."
       },
       {
         category: "Disease Detectives",
-        question: "An 18-month-old child of two parents who worked in an affected Jack in the Box ate a hamburger during the time frame concerning for contaminated meat. He had no symptoms, so his parents continued to send him to daycare while tests for E. coli were pending. Two days later, a 17-month-old he spent significant time with at daycare was hospitalized with severe dehydration and bloody diarrhea. The 18-month-old with no symptoms can be identified as a ______________.",
+        question: "Context: During the Jack in the Box E. coli outbreak, an 18-month-old child ate a contaminated hamburger but had no symptoms, so his parents sent him to daycare while tests were pending. Two days later, a 17-month-old he played with was hospitalized with severe bloody diarrhea. The 18-month-old with no symptoms can be identified as a ______________.",
         options: ["Vector", "Carrier", "Patient zero", "Problem child"],
         correct: [1],
-        multi: false
+        multi: false,
+        explanation: "An asymptomatic carrier harbors an infectious pathogen without showing clinical symptoms yet is still capable of shedding and transmitting the organism to others."
       },
       {
         category: "Disease Detectives",
-        question: "Why is it important to identify individuals without symptoms that test positive for a disease?",
+        question: "Why is it important to identify individuals without symptoms who test positive for a disease?",
         options: [
-          "They can show that it is safe to have a disease so people will not panic.",
-          "They are at a higher probability of dying without treatment.",
-          "They can donate blood to sick individuals to help speed their recovery.",
-          "They can unknowingly pass the disease to others and propagate an outbreak."
+          "They can show that it is safe to have a disease so people will not panic",
+          "They are at a higher probability of dying without treatment",
+          "They can donate blood to sick individuals to help speed their recovery",
+          "They can unknowingly pass the disease to others and propagate an outbreak"
         ],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "Because asymptomatic individuals feel healthy, they continue normal daily activities and can silently transmit the pathogen to vulnerable contacts, sustaining or accelerating an outbreak."
       },
       {
         category: "Disease Detectives",
         question: "What is the term used to describe the severity of a disease that an agent causes in a host?",
         options: ["Infectivity", "Mortality", "Virulence", "Lethality"],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "Virulence specifically measures the degree of pathogenicity or severity of illness an infectious agent produces in a host once infection occurs."
       },
       {
         category: "Disease Detectives",
         question: "In an epi curve, an outlier can be defined as:",
         options: [
-          "Cases that are failed to be diagnosed.",
-          "Cases that are linked directly to the index case.",
-          "Cases that occur at the beginning or end of the outbreak.",
-          "Cases that stand apart from the overall pattern."
+          "Cases that are failed to be diagnosed",
+          "Cases that are linked directly to the index case",
+          "Cases that occur at the beginning or end of the outbreak",
+          "Cases that stand apart from the overall pattern"
         ],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "Outliers on an epi curve are cases occurring noticeably earlier or later than the main cluster, standing apart from the overall pattern—they often provide crucial clues about the index case, secondary spread, or unrelated background cases."
       },
       {
         category: "Disease Detectives",
@@ -584,21 +636,24 @@
           "All of the above"
         ],
         correct: [0, 2, 4],
-        multi: true
+        multi: true,
+        explanation: "An epidemic curve plots the number of cases on the y-axis against time of onset on the x-axis, directly revealing the outbreak's magnitude (size), time trend/distribution, and any outliers. It does not show symptom severity or directly prove the exact biological cause."
       },
       {
         category: "Disease Detectives",
         question: "Which of the following terms best describes the COVID-19 outbreak in 2020–2021?",
         options: ["Endemic", "Epidemic", "Pandemic", "Steady state"],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "A pandemic is an epidemic that spreads across multiple countries or continents, affecting a large proportion of the global population—which accurately describes COVID-19 in 2020–2021."
       },
       {
         category: "Disease Detectives",
         question: "Which of the following terms best describes COVID-19 today?",
         options: ["Epidemic", "Endemic", "Pandemic", "Steady state"],
         correct: [1],
-        multi: false
+        multi: false,
+        explanation: "Today, COVID-19 circulates continuously at relatively predictable, ongoing baseline levels across populations worldwide rather than as an unexpected global surge, fitting the definition of an endemic disease."
       },
 
       // --- Anatomy & Physiology: Respiratory System (11 Questions) ---
@@ -607,32 +662,36 @@
         question: "Gas exchange in the lungs occurs in the:",
         options: ["Trachea", "Alveoli", "Bronchi", "Bronchioles"],
         correct: [1],
-        multi: false
+        multi: false,
+        explanation: "Alveoli are tiny, thin-walled air sacs surrounded by capillaries where oxygen diffuses into the bloodstream and carbon dioxide diffuses out to be exhaled."
       },
       {
         category: "Anatomy & Physiology: Respiratory",
         question: "When breathing in, the diaphragm ____ and the muscles between the ribs ____.",
         options: ["Contracts, contract", "Relaxes, contract", "Contracts, relax", "Relaxes, relax"],
         correct: [0],
-        multi: false
+        multi: false,
+        explanation: "During inhalation (inspiration), both the diaphragm and the external intercostal muscles between the ribs contract, expanding the thoracic cavity and drawing air into the lungs."
       },
       {
         category: "Anatomy & Physiology: Respiratory",
-        question: "Which of the following is not part of the respiratory system?",
+        question: "Which of the following is NOT part of the respiratory system?",
         options: ["Diaphragm", "Oral cavity", "Bronchus", "Esophagus"],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "The esophagus is a muscular tube belonging to the digestive system that transports food and liquids from the pharynx to the stomach, not air to the lungs."
       },
       {
         category: "Anatomy & Physiology: Respiratory",
         question: "In the oxygen dissociation curve, which of the following is associated with Le Chatelier's Principle?",
         options: ["Lower CO2", "Lower temperature", "Higher Hb-O2 affinity", "Lower pH"],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "Under Le Chatelier's Principle (the Bohr effect), higher CO2 drives the carbonic acid equilibrium (CO2 + H2O ⇌ H2CO3 ⇌ H+ + HCO3−) toward more H+ ions, resulting in a lower pH that shifts the oxygen dissociation curve to the right so hemoglobin releases more O2 to active tissues."
       },
       {
         category: "Anatomy & Physiology: Respiratory",
-        question: "Which of the following is not a function of the respiratory system?",
+        question: "Which of the following is NOT a function of the respiratory system?",
         options: [
           "Contributes to the process of smelling",
           "Delivers oxygen to the cells in the body",
@@ -640,14 +699,16 @@
           "Delivers nutrients to the cells in the body"
         ],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "Delivering nutrients (like glucose, amino acids, and lipids) to body cells is the job of the digestive and circulatory systems, not the respiratory system."
       },
       {
         category: "Anatomy & Physiology: Respiratory",
         question: "Emphysema and chronic bronchitis are the most common conditions of:",
         options: ["Asthma", "COPD", "Tuberculosis", "Pleurisy"],
         correct: [1],
-        multi: false
+        multi: false,
+        explanation: "Chronic Obstructive Pulmonary Disease (COPD) is an umbrella term primarily composed of emphysema (destruction of alveolar walls) and chronic bronchitis (long-term airway inflammation and mucus production)."
       },
       {
         category: "Anatomy & Physiology: Respiratory",
@@ -659,35 +720,40 @@
           "Pressure difference between the oral cavity and the lungs"
         ],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "By Boyle's Law, air moves down a pressure gradient—flowing into the lungs when intrapulmonary pressure drops below atmospheric pressure, and flowing out when lung pressure exceeds atmospheric pressure."
       },
       {
         category: "Anatomy & Physiology: Respiratory",
-        question: "Which of the following cell types is not part of the respiratory epithelium?",
+        question: "Which of the following cell types is NOT part of the respiratory epithelium?",
         options: ["Cilia cell", "Goblet cell", "Basal cell", "Celiac cell"],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "Respiratory epithelium consists of ciliated cells, mucus-producing goblet cells, and regenerative basal cells; 'celiac cell' is not a respiratory epithelial cell type (celiac refers to the abdomen or celiac disease in the small intestine)."
       },
       {
         category: "Anatomy & Physiology: Respiratory",
-        question: "The right lung has _____ lobes while the left lung has _____ lobes.",
+        question: "The right lung has ___ lobes while the left lung has ___ lobes.",
         options: ["2, 3", "2, 2", "3, 2", "3, 3"],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "The right lung has 3 lobes (superior, middle, and inferior), while the left lung has only 2 lobes (superior and inferior) to accommodate the space taken up by the heart (cardiac notch)."
       },
       {
         category: "Anatomy & Physiology: Respiratory",
         question: "The right lung provides space for the ___ while the left lung provides space for the ____.",
         options: ["Heart, liver", "Liver, heart", "Stomach, heart", "Heart, stomach"],
         correct: [1],
-        multi: false
+        multi: false,
+        explanation: "The right lung sits slightly higher and shorter to make room for the liver beneath the right side of the diaphragm, while the left lung is narrower with a cardiac notch to make room for the heart."
       },
       {
         category: "Anatomy & Physiology: Respiratory",
         question: "The volume of gas breathed with each normal breath is known as the:",
         options: ["Total lung capacity", "Residual volume", "Tidal volume", "Functional residual capacity"],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "Tidal volume (TV) is the amount of air moved into or out of the lungs during a single normal, quiet breath (typically about 500 mL in a healthy adult)."
       },
 
       // --- Anatomy & Physiology: Digestive System (12 Questions) ---
@@ -696,84 +762,96 @@
         question: "How does food move through the digestive system?",
         options: ["By chewing", "By cilia", "By absorption", "By muscle contractions"],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "Wave-like smooth muscle contractions called peristalsis propel food along the esophagus, stomach, and intestines throughout the gastrointestinal tract."
       },
       {
         category: "Anatomy & Physiology: Digestive",
         question: "What does the liver do to help digestion?",
         options: ["It produces enzymes", "Neutralizes stomach acid", "Produces bile", "Regulates insulin"],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "The liver produces bile (which is stored in the gallbladder and released into the small intestine) to emulsify large fat globules into smaller droplets for easier enzymatic digestion."
       },
       {
         category: "Anatomy & Physiology: Digestive",
         question: "Which of the following can harm the intestinal lining?",
         options: ["Antibiotic", "Aspirin", "All of the above", "None of the above"],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "Both antibiotics (which disrupt protective gut microbiota and can irritate mucosa) and aspirin/NSAIDs (which inhibit protective prostaglandins and can cause ulcers or bleeding) can damage the gastrointestinal lining."
       },
       {
         category: "Anatomy & Physiology: Digestive",
-        question: "Which of the following enzymes does not play a role in the digestive system?",
+        question: "Which of the following enzymes does NOT play a role in the digestive system?",
         options: ["Amylase", "Lipase", "Protease", "Oxidase"],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "Amylase digests carbohydrates, lipase digests fats, and protease digests proteins, whereas oxidase is an enzyme involved in oxidation-reduction reactions rather than breaking down food in the GI tract."
       },
       {
         category: "Anatomy & Physiology: Digestive",
         question: "The ___ muscles of the stomach relax to let food enter, and the ____ muscles mix food with digestive juices.",
         options: ["Upper, upper", "Lower, lower", "Lower, upper", "Upper, lower"],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "The upper stomach muscles relax to accommodate incoming food from the esophagus, while the stronger lower stomach muscles churn and mix the food with acidic gastric juices to form chyme."
       },
       {
         category: "Anatomy & Physiology: Digestive",
         question: "The _____ folds over the windpipe to prevent choking and to allow food to pass into the esophagus.",
         options: ["Esophagus", "Sphincter", "Epiglottis", "Chyme"],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "The epiglottis is a leaf-shaped flap of elastic cartilage that covers the glottis (opening to the trachea/windpipe) during swallowing so food and liquids enter the esophagus instead of the airway."
       },
       {
         category: "Anatomy & Physiology: Digestive",
         question: "Where does the digestive process start?",
         options: ["Esophagus", "Epiglottis", "Mouth", "Stomach"],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "Digestion begins in the mouth through both mechanical breakdown (chewing by teeth) and chemical breakdown (salivary amylase beginning to digest starches)."
       },
       {
         category: "Anatomy & Physiology: Digestive",
         question: "The pancreas creates enzymes that break down:",
         options: ["Carbohydrates", "Fats", "Proteins", "All of the above"],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "The exocrine pancreas secretes pancreatic juice containing amylase (for carbohydrates), lipase (for fats), and proteases like trypsin and chymotrypsin (for proteins)."
       },
       {
         category: "Anatomy & Physiology: Digestive",
         question: "The liver creates digestive juice that helps to break down:",
         options: ["Fat", "Sugar", "Protein", "Vitamins"],
         correct: [0],
-        multi: false
+        multi: false,
+        explanation: "Bile produced by the liver contains bile salts that emulsify dietary fats, increasing their surface area so pancreatic lipase can break them down efficiently."
       },
       {
         category: "Anatomy & Physiology: Digestive",
         question: "How do the cells lining the stomach and small intestine control digestion?",
         options: ["By secreting bile", "By secreting hormones", "By secreting insulin", "By secreting water"],
         correct: [1],
-        multi: false
+        multi: false,
+        explanation: "Enteroendocrine cells lining the stomach and small intestine secrete regulatory hormones—such as gastrin, secretin, and cholecystokinin (CCK)—that coordinate acid secretion, enzyme release, and motility."
       },
       {
         category: "Anatomy & Physiology: Digestive",
-        question: "Crohn’s disease involves chronic inflammation of the _____.",
+        question: "Crohn’s disease involves chronic inflammation of the:",
         options: ["Esophagus", "Small intestine", "Stomach", "Bladder"],
         correct: [1],
-        multi: false
+        multi: false,
+        explanation: "While Crohn's disease is an inflammatory bowel disease (IBD) that can affect any part of the GI tract, it most commonly causes chronic inflammation in the small intestine (especially the terminal ileum)."
       },
       {
         category: "Anatomy & Physiology: Digestive",
         question: "What is the pH of stomach acid?",
         options: ["2", "5", "7", "10"],
         correct: [0],
-        multi: false
+        multi: false,
+        explanation: "Hydrochloric acid (HCl) secreted by parietal cells keeps normal stomach acid strongly acidic at a pH of roughly 1.5 to 2, which kills ingested pathogens and activates pepsin."
       },
 
       // --- Anatomy & Physiology: Immune System (7 Questions) ---
@@ -782,42 +860,48 @@
         question: "What autoimmune disease involves attack of the thyroid?",
         options: ["Hashimoto’s disease", "Hyperthyroidism", "Hypothyroidism", "Myasthenia gravis"],
         correct: [0],
-        multi: false
+        multi: false,
+        explanation: "Hashimoto's thyroiditis is an autoimmune disorder in which the immune system produces antibodies that attack and gradually destroy the thyroid gland, leading to hypothyroidism."
       },
       {
         category: "Anatomy & Physiology: Immune",
-        question: "Which of the following is not part of the immune system?",
+        question: "Which of the following is NOT part of the immune system?",
         options: ["Bone marrow", "Adenoids", "Peyer's patches", "Thyroid"],
         correct: [3],
-        multi: false
+        multi: false,
+        explanation: "Bone marrow, adenoids, and Peyer's patches are all lymphoid/immune structures involved in producing or housing immune cells, whereas the thyroid is an endocrine gland that regulates metabolism."
       },
       {
         category: "Anatomy & Physiology: Immune",
         question: "Carbon dioxide is _________ soluble than oxygen and diffuses more _________ across the alveolar-capillary membrane.",
         options: ["More, rapidly", "Less, rapidly", "More, slowly", "Less, slowly"],
         correct: [0],
-        multi: false
+        multi: false,
+        explanation: "Carbon dioxide is roughly 20 times more soluble in plasma and alveolar membranes than oxygen, allowing it to diffuse much more rapidly across the alveolar-capillary membrane even with a smaller pressure gradient."
       },
       {
         category: "Anatomy & Physiology: Immune",
         question: "Which of the following is an acute, whole-body, life-threatening allergic reaction?",
         options: ["Anaphylactic shock", "Arthus reaction", "Contact dermatitis", "Rheumatoid arthritis"],
         correct: [0],
-        multi: false
+        multi: false,
+        explanation: "Anaphylactic shock (anaphylaxis) is a severe, systemic Type I hypersensitivity reaction triggered by massive histamine release, causing airway constriction and a dangerous drop in blood pressure."
       },
       {
         category: "Anatomy & Physiology: Immune",
         question: "Which of the following is a macromolecule that elicits an immune response by lymphocytes?",
         options: ["Antibody", "Antigen", "Red blood cells", "Lymphocytes"],
         correct: [1],
-        multi: false
+        multi: false,
+        explanation: "An antigen is any foreign substance or macromolecule (often a protein or polysaccharide on a pathogen's surface) recognized by lymphocytes that triggers an adaptive immune response."
       },
       {
         category: "Anatomy & Physiology: Immune",
-        question: "____ is a surface protein present on most cytotoxic cells. _____ is a surface protein found on most helper T cells.",
-        options: ["CD 4, CD 8", "CD 8, CD 4", "CD 4, CD 4", "CD 8, CD 8"],
+        question: "____ is a surface protein present on most cytotoxic T cells. _____ is a surface protein found on most helper T cells.",
+        options: ["CD4, CD8", "CD8, CD4", "CD4, CD4", "CD8, CD8"],
         correct: [1],
-        multi: false
+        multi: false,
+        explanation: "Cytotoxic T cells express CD8 surface glycoproteins (binding MHC Class I to destroy infected cells), while helper T cells express CD4 surface glycoproteins (binding MHC Class II to activate other immune cells)."
       },
       {
         category: "Anatomy & Physiology: Immune",
@@ -830,7 +914,8 @@
           "Is the more primitive form of immunity"
         ],
         correct: [2],
-        multi: false
+        multi: false,
+        explanation: "Unlike innate immunity, the acquired (adaptive) immune system targets specific antigens and creates memory B and T cells, providing faster and stronger protection upon re-exposure."
       }
     ];
 
@@ -878,8 +963,8 @@
     const feedbackIcon = document.getElementById("feedbackIcon");
     const feedbackTitle = document.getElementById("feedbackTitle");
     const feedbackDetail = document.getElementById("feedbackDetail");
-
-    const turnReminder = document.getElementById("turnReminder");
+    const explanationBox = document.getElementById("explanationBox");
+    const explanationText = document.getElementById("explanationText");
     const nextBtn = document.getElementById("nextBtn");
     const nextBtnText = document.getElementById("nextBtnText");
 
@@ -999,10 +1084,10 @@
       }
 
       // Render question text
-      questionText.textContent = q.question;
-
-      // Reset feedback & next button
+      // Reset feedback, explanation, & next button
       feedbackBanner.classList.add("hidden");
+      explanationBox.classList.add("hidden");
+      explanationText.textContent = "";
       nextBtn.disabled = true;
       nextBtnText.textContent = currentIndex === total - 1 ? "View Final Results" : "Next Question";
 
@@ -1132,17 +1217,21 @@
         updateScoreboardUI(activeTeam);
 
         feedbackBanner.className =
-          "rounded-2xl p-4 sm:p-5 mb-6 border-2 bg-emerald-50 border-emerald-300 text-emerald-900 transition-all";
+          "rounded-2xl p-4 sm:p-5 mb-4 border-2 bg-emerald-50 border-emerald-300 text-emerald-900 transition-all";
         feedbackIcon.textContent = "🎉";
         feedbackTitle.textContent = `Correct! +1 point to ${team.emoji} ${team.name}`;
         feedbackDetail.textContent = `Answer: ${correctLabels}`;
       } else {
         feedbackBanner.className =
-          "rounded-2xl p-4 sm:p-5 mb-6 border-2 bg-rose-50 border-rose-300 text-rose-900 transition-all";
-        feedbackIcon.textContent = "💡";
+          "rounded-2xl p-4 sm:p-5 mb-4 border-2 bg-rose-50 border-rose-300 text-rose-900 transition-all";
+        feedbackIcon.textContent = "❌";
         feedbackTitle.textContent = `Incorrect — No point awarded to ${team.emoji} ${team.name}`;
         feedbackDetail.textContent = `Correct answer: ${correctLabels}`;
       }
+
+      // Reveal the explanation box immediately after selection/submission
+      explanationText.textContent = q.explanation;
+      explanationBox.classList.remove("hidden");
 
       // Enable Next Question button
       nextBtn.disabled = false;
